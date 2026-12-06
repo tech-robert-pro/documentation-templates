@@ -1,28 +1,40 @@
 # Documentation Templates
 
-> Reusable templates, style guides, and SOPs for hardware user manuals — built for consistency at scale.
+> Fill-in skeletons for hardware user manuals, plus the SOPs that
+> governed their adoption and enforcement in production — the system
+> behind 900+ manuals and a ~40% measured reduction in hands-on
+> production time.
 
-![Status](https://img.shields.io/badge/status-maintained-brightgreen)
-![Docs](https://img.shields.io/badge/docs-technical%20writing-blue)
+![Status](https://img.shields.io/badge/status-complete-brightgreen)
+![Format](https://img.shields.io/badge/format-markdown%20templates-blue)
 
 ---
 
 ## Overview
 
-Nine years of producing hardware documentation taught me that consistency doesn't happen by accident — it happens when you build the system first and write into it. This repository holds the template framework, style conventions, and process documentation behind that system.
+This is the artifact layer of a three-part system: the
+[conventions](https://github.com/tech-robert-pro/hardware-manual-samples)
+(the rules and their reasoning), the templates in this repository (the
+fill-in skeletons that mechanically apply those rules), and the SOPs
+(the adoption, review, and release processes that kept the system
+enforced across 100+ deliverables a year, solo-authored and
+team-adopted).
 
-These aren't theoretical examples. They're the working files that supported a sustained output of **100+ documentation deliverables per year** across monitor, projector, and large-format display product lines.
+The production templates these derive from were Adobe InDesign files
+built against the employer's house design — commissioned work not
+published here. These markdown skeletons are the clean-room analogue:
+same structural decisions, original expression, usable by any team.
+(See [notes/production-context.md](notes/production-context.md).)
 
 **At a glance:**
 
 | Attribute | Detail |
 | :--- | :--- |
-| **Role** | Sole author and maintainer |
-| **Duration** | 9 years of continuous production |
-| **Scope** | Multiple template families, SOP guides, illustration standards |
-| **Stack** | Adobe InDesign, Illustrator, Photoshop; GIMP, Inkscape; Markdown |
-| **Output Formats** | Print PDF, web wiki, downloadable documentation packages |
-| **Status** | Actively maintained |
+| **Role** | Sole author, adopter trainer, and enforcement reviewer |
+| **Duration** | 9 years of continuous production use |
+| **Scope** | 5 template families + 3 SOPs + production context |
+| **Claim it backs** | ~40% hands-on production time reduction, avg. across 4 measured lines |
+| **Status** | Complete — clean-room codification of a production system |
 
 ---
 
@@ -30,123 +42,96 @@ These aren't theoretical examples. They're the working files that supported a su
 
 ```
 /
-├── README.md                     # This file
-├── adobe-templates/              # InDesign, Illustrator, Photoshop source files
-│   └── README.md                 # Version requirements and font dependencies
-├── markdown-samples/             # Web-ready documentation fragments
-│   ├── advanced-features.md
-│   ├── initial-setup.md
-│   ├── using-the-monitor.md
-│   └── README.md
-├── illustration-examples/        # Technical drawing samples
-│   ├── io-port-diagram.svg
-│   ├── stand-assembly-diagram.svg
-│   └── README.md
-├── sops/                         # Process documentation
-│   ├── template-adoption-guide.md
-│   ├── style-consistency-checklist.md
-│   └── release-workflow.md
-├── samples/                      # Sanitized reference samples
-│   └── sample-page-spread.pdf
-└── assets/                       # Supporting images and styles
-    └── images/                   # Technical illustrations (generic products)
+├── README.md
+├── markdown-templates/
+│   ├── quick-start.md             # Identification → assembly → connection → first power-on
+│   ├── safety-section.md          # Tier classification, quantified threshold rules
+│   ├── specifications-table.md   # Fixed grouping order, cell rules
+│   ├── troubleshooting.md         # Symptom-first branching, keyed-behavior unlocks
+│   └── figure-standards.md        # Style matrix, callout system, earn-your-space check
+├── sops/
+│   ├── template-adoption-guide.md  # How writers adopt the system — reasoning before rules
+│   ├── style-consistency-checklist.md  # The pre-release review gate
+│   └── release-workflow.md        # Draft → published, retirement, failure modes as steps
+└── notes/
+    └── production-context.md      # Why the InDesign originals aren't published here
 ```
 
-Each directory has its own README covering dependencies, version requirements, and known quirks.
-
 ---
 
-## Background
+## The five template families
 
-Before this system existed, documentation was produced ad hoc. Every manual was a fresh start — new layouts, drifting terminology, inconsistent warning formatting, and no shared figure conventions. The problems compounded:
+| Template | Applies conventions from |
+|---|---|
+| [quick-start.md](markdown-templates/quick-start.md) | identification-before-assembly; one action per step; inline cautions |
+| [safety-section.md](markdown-templates/safety-section.md) | quantified thresholds; stop-use triggers |
+| [specifications-table.md](markdown-templates/specifications-table.md) | units with values; footnotes over parentheses |
+| [troubleshooting.md](markdown-templates/troubleshooting.md) | symptom-first branching; cheapest intervention first |
+| [figure-standards.md](markdown-templates/figure-standards.md) | one reserved accent; earn-your-space |
 
-- **Style drift** across product lines meant customers got a different experience depending on which device they bought.
-- **Production time** ballooned because writers rebuilt layouts from scratch each cycle.
-- **Ramp-up cost** for anyone joining the documentation effort was high, since conventions lived in people's heads rather than in files.
-- **Review cycles** caught formatting inconsistencies instead of substance, wasting reviewer attention.
-
-The constraint shaping the solution was straightforward: **one writer, 100+ deliverables a year, no dedicated design or engineering support.** Whatever I built had to be maintainable by one person and adoptable by others without hand-holding.
-
-This system served a hardware documentation portfolio spanning:
-- Professional-grade monitors (including 5K resolution displays)
-- Commercial projectors
-- Large-format displays for signage and collaborative environments
-
----
-
-## Approach
-
-Three decisions drove the design.
-
-**1. Templates as enforced structure, not suggestion.**
-Master pages and paragraph styles in InDesign do the heavy lifting. Writers apply named styles rather than formatting manually, which makes consistency the default path instead of the disciplined one.
-
-**2. Dual-track output (print + web).**
-The same content pipeline produces both print-ready PDFs and web-ready Markdown. Adobe tools handle complex layouts and technical illustrations; Markdown enables wiki integration and searchability. Maintaining parallel tracks means the system survived platform shifts without losing fidelity.
-
-**3. Process written down, not assumed.**
-The SOP guides exist because knowledge that lives only with one person is a liability. Writing the adoption guide forced me to articulate decisions I'd been making intuitively, and it surfaced inconsistencies I hadn't noticed.
-
----
-
-## Outcome
-
-- Supported **100+ documentation deliverables per year** over **9 years** without proportional growth in production time.
-- Adopted by **multiple team members** for ongoing documentation work.
-- Standardized terminology, warning formatting, and figure conventions across **three hardware product categories**.
-- Established a review baseline that let reviewers focus on technical accuracy rather than formatting disputes.
-
----
-
-## Illustration Standards
-
-Technical illustrations follow a strict visual convention:
-
-| Element | Specification |
-| :--- | :--- |
-| **Line weight** | Consistent stroke weight across all diagrams |
-| **Numbering** | Callout circles with numbers |
-| **Labels** | Minimal text, positioned adjacent to callouts |
-| **Color usage** | Grayscale base; accent colors (red arrows/highlights) for emphasis only |
-| **Views** | Exploded views for assembly; orthographic projections for connectivity |
-
-Example illustrations are included in `illustration-examples/`. These depict **generic monitor hardware** and have been sanitized to remove all brand identifiers and proprietary product information.
+Conventions and rationale live in
+[hardware-manual-samples](https://github.com/tech-robert-pro/hardware-manual-samples),
+not duplicated here — each skeleton cites its source convention so a
+writer can go from rule to reasoning.
 
 ---
 
 ## Usage
 
-### Working with Markdown samples
+Instantiate a template by copying the skeleton, filling the bracketed
+fields, and deleting the instructional comment blocks. The templates
+assume the conventions have been read first — the adoption guide
+(`sops/template-adoption-guide.md`) describes the on-ramp in the order
+a new writer actually hits it.
 
-1. Review `markdown-samples/README.md` for structure conventions.
-2. Each `.md` file represents a complete documentation chapter.
-3. Images reference files in `assets/images/` — ensure they're present in the same relative path.
-4. Tables use standard Markdown syntax with HTML extensions for complex layouts.
+Team adoption: the SOPs were written for exactly that case —
+[template-adoption-guide.md](sops/template-adoption-guide.md) first,
+then the [style-consistency-checklist.md](sops/style-consistency-checklist.md)
+as the review gate, with [release-workflow.md](sops/release-workflow.md)
+closing the loop from final draft to live.
 
-### Adopting the SOPs
+---
 
-Read `sops/template-adoption-guide.md` first. It walks through the conventions in the order you'll encounter them and explains the reasoning behind each rule, which matters when you hit a case the template doesn't cover.
+## Background
+
+Before this system existed, documentation was produced ad hoc: every
+manual a fresh start, layouts drifting, terminology inconsistent,
+warning formatting varying by author and year. The constraint was one
+writer, 100+ deliverables a year, no design or engineering support —
+whatever was built had to be maintainable by one person and adoptable
+by others without hand-holding.
+
+Templates solved the consistency half; the
+[terminology glossaries](https://github.com/tech-robert-pro/terminology-management)
+solved the vocabulary half; together, measured as production time, the
+combination cut hands-on effort ~40% on average across four measured
+product lines.
 
 ---
 
 ## Notes & Limitations
 
-**Sanitized examples only.** All content in this repository has been stripped of brand identifiers, model numbers, and proprietary specifications. The structural and typographic decisions are intact; the subject matter is generic hardware documentation.
+**Clean-room, not reproduction.** The production InDesign templates
+aren't published (see [notes/production-context.md](notes/production-context.md)).
+What's here expresses the same structural decisions in original form.
 
-**Font dependencies.** Templates reference commercial fonts. Substitutions will shift line breaks and page counts. Substitute deliberately and re-check pagination.
+**Markdown, not InDesign.** Print production had affordances (master
+pages, paragraph styles) that markdown skeletons approximate with
+comment blocks and fixed ordering. For teams needing print-grade
+output, the conventions files suffice to rebuild InDesign equivalents.
 
-**Not a CMS.** This is a file-based template system, not structured content management. 
-
-**What I'd do differently.** Given another pass, I'd build the open-source track first and treat Adobe as the derivative. Maintaining two parallel sets taught me that the more portable format should be canonical, since it constrains you to decisions that survive tooling changes.
+**Single-domain calibration.** Safety thresholds and table groupings
+reflect display-type hardware; other domains need their own
+calibration pass.
 
 ---
 
 ## Related Projects
 
 - [Portfolio and case study](https://tech-robert-pro.github.io)
-- [Hardware manual samples](https://github.com/tech-robert-pro/hardware-manual-samples)
-- [Documentation wiki project](https://github.com/tech-robert-pro/wiki-project)
+- [Hardware manual conventions](https://github.com/tech-robert-pro/hardware-manual-samples)
 - [Terminology management](https://github.com/tech-robert-pro/terminology-management)
+- [Documentation wiki](https://github.com/tech-robert-pro/wiki-project)
 - [LLM automation tools](https://github.com/tech-robert-pro/llm-tool-examples)
 
 ---
@@ -155,13 +140,15 @@ Read `sops/template-adoption-guide.md` first. It walks through the conventions i
 
 © 2026 Robert. All rights reserved.
 
-Shared for portfolio and reference purposes. Template architecture and process documentation are my original work. Any content depicting third-party products has been sanitized to remove proprietary information. Not licensed for redistribution or commercial use.
+Shared for portfolio and reference purposes. Template structure and SOP
+documentation are my original work. Not licensed for redistribution or
+commercial use.
 
 ---
 
 <!--
 MAINTENANCE
-Last reviewed: October 2026
-Review cadence: Annually, or when templates change materially
+Last reviewed: December 2026
+Review cadence: When production conventions change
 Contact: tech.robert@protonmail.com
 -->
