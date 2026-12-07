@@ -1,9 +1,8 @@
 # Documentation Templates
 
-> Fill-in skeletons for hardware user manuals, plus the SOPs that
-> governed their adoption and enforcement in production — the system
-> behind 900+ manuals and a ~40% measured reduction in hands-on
-> production time.
+> Fill-in skeletons for hardware user manuals — the artifact layer of a
+> three-part system behind 900+ manuals and a ~40% measured reduction in
+> hands-on production time.
 
 ![Status](https://img.shields.io/badge/status-complete-brightgreen)
 ![Format](https://img.shields.io/badge/format-markdown%20templates-blue)
@@ -15,10 +14,9 @@
 This is the artifact layer of a three-part system: the
 [conventions](https://github.com/tech-robert-pro/hardware-manual-samples)
 (the rules and their reasoning), the templates in this repository (the
-fill-in skeletons that mechanically apply those rules), and the SOPs
-(the adoption, review, and release processes that kept the system
-enforced across 100+ deliverables a year, solo-authored and
-team-adopted).
+fill-in skeletons that mechanically apply those rules), and the adoption
+and review process that kept the system enforced across 100+ deliverables
+a year, solo-authored and team-adopted.
 
 The production templates these derive from were Adobe InDesign files
 built against the employer's house design — commissioned work not
@@ -32,7 +30,7 @@ same structural decisions, original expression, usable by any team.
 | :--- | :--- |
 | **Role** | Sole author, adopter trainer, and enforcement reviewer |
 | **Duration** | 9 years of continuous production use |
-| **Scope** | 5 template families + 3 SOPs + production context |
+| **Scope** | 5 template families + production context |
 | **Claim it backs** | ~40% hands-on production time reduction, avg. across 4 measured lines |
 | **Status** | Complete — clean-room codification of a production system |
 
@@ -49,10 +47,6 @@ same structural decisions, original expression, usable by any team.
 │   ├── specifications-table.md   # Fixed grouping order, cell rules
 │   ├── troubleshooting.md         # Symptom-first branching, keyed-behavior unlocks
 │   └── figure-standards.md        # Style matrix, callout system, earn-your-space check
-├── sops/
-│   ├── template-adoption-guide.md  # How writers adopt the system — reasoning before rules
-│   ├── style-consistency-checklist.md  # The pre-release review gate
-│   └── release-workflow.md        # Draft → published, retirement, failure modes as steps
 └── notes/
     └── production-context.md      # Why the InDesign originals aren't published here
 ```
@@ -80,15 +74,16 @@ writer can go from rule to reasoning.
 
 Instantiate a template by copying the skeleton, filling the bracketed
 fields, and deleting the instructional comment blocks. The templates
-assume the conventions have been read first — the adoption guide
-(`sops/template-adoption-guide.md`) describes the on-ramp in the order
-a new writer actually hits it.
+assume the conventions have been read first — a writer with the five
+skeletons, the conventions files, and a glossary can produce a finished
+manual in the family.
 
-Team adoption: the SOPs were written for exactly that case —
-[template-adoption-guide.md](sops/template-adoption-guide.md) first,
-then the [style-consistency-checklist.md](sops/style-consistency-checklist.md)
-as the review gate, with [release-workflow.md](sops/release-workflow.md)
-closing the loop from final draft to live.
+For review: the style-consistency pass that gated releases in
+production enforced the same conventions these templates embody —
+glossary conformance (see
+[terminology-management](https://github.com/tech-robert-pro/terminology-management)),
+quantified safety statements, fixed spec-table order, one-action steps,
+and figures that pass the earn-your-space check.
 
 ---
 
@@ -140,9 +135,8 @@ calibration pass.
 
 © 2026 Robert. All rights reserved.
 
-Shared for portfolio and reference purposes. Template structure and SOP
-documentation are my original work. Not licensed for redistribution or
-commercial use.
+Shared for portfolio and reference purposes. Template structure is my
+original work. Not licensed for redistribution or commercial use.
 
 ---
 
